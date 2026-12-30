@@ -18,7 +18,7 @@
 
 ## ▌Overview
 
-KALA is a four-page, static portfolio site built in the **Neo-Brutalist** style: thick black borders, hard offset shadows, grid backgrounds and a flat lime, purple, pink and off-white palette.
+NEO PORTFOLIO is a four-page, static portfolio site built in the **Neo-Brutalist** style: thick black borders, hard offset shadows, grid backgrounds and a flat lime, purple, pink and off-white palette.
 
 It is plain HTML, CSS and JavaScript. There is **no framework, no package manager and no build step**. All of the site's content (name, links, skills, projects, certifications, experience) lives in a single file, [`js/data.js`](js/data.js), and the pages render themselves from it.
 
@@ -68,27 +68,42 @@ It is plain HTML, CSS and JavaScript. There is **no framework, no package manage
 ## ▌Project structure
 
 ```text
-.
-├── index.html            Home page
-├── projects.html         All projects (filters + search)
-├── certifications.html   Certifications (filters, sort, chart)
-├── blog.html             Blog page
-├── css/
-│   └── style.css         The whole design system and responsive rules
-├── js/
-│   ├── data.js           ALL site content: edit this first
-│   ├── ui.js             Shared header/footer, icons, artwork, dialogs, scroll effects
-│   ├── home.js           Home page: hero, skills, carousel, tiles, timeline
-│   ├── projects.js       Projects page
-│   └── certs.js          Certifications page
-├── assets/
-│   ├── Rishaan-Kala-Resume.pdf   Target of the "Download resume" buttons
-│   ├── favicon.svg
-│   ├── fonts/            Self-hosted .woff2 files
-│   └── img/profile.webp  Hero portrait
-├── docs/                 README banner and screenshots
-├── LICENSE
-└── README.md
+Project structure
+
+- index.html
+- about.html
+- projects.html
+- project.html
+- certifications.html
+- blog.html
+- terminal.html
+- lab.html
+- 404.html
+
+- css/
+  - style.css
+
+- js/
+  - data.js
+  - ui.js
+  - home.js
+  - projects.js
+  - certs.js
+  - terminal.js
+
+- assets/
+  - Rishaan-Kala-Resume.pdf
+  - favicon.svg
+  - fonts/
+  - img/
+    - profile.webp
+
+- docs/
+  - banner.svg
+  - screenshots/
+
+- LICENSE
+- README.md
 ```
 
 ## ▌Quick start
@@ -96,8 +111,8 @@ It is plain HTML, CSS and JavaScript. There is **no framework, no package manage
 You need nothing installed except a browser, plus anything that can serve a folder over HTTP.
 
 ```bash
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/rjzxui/neoportfolio
+cd neoportfolio
 
 # serve the folder, then open http://localhost:8000
 python3 -m http.server 8000
@@ -186,6 +201,10 @@ Contributions are welcome: bug fixes, accessibility improvements, new artwork op
    - Respect `prefers-reduced-motion` for any new animation.
 4. Test it by hand at roughly **1280 px, 820 px and 390 px** wide: check that nothing scrolls sideways and the browser console shows no errors. Try every interactive element you touched.
 5. Open a pull request that describes what changed and why. Add screenshots for visual changes.
+
+## ▌ AI DISCLOSURE
+
+AI tools were also used during development to help identify and fix bugs, particularly CSS loading issues, layout elements going out of frame, responsive design inconsistencies and other frontend errors. They assisted with debugging and suggesting fixes, which were then reviewed, tested and adjusted manually. AI was used as a development aid, not to replace the actual design and development process.
 
 ## ▌License
 
