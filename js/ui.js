@@ -173,6 +173,9 @@
     { href: "index.html#experience", label: "Experience", key: "experience" },
     { href: "certifications.html", label: "Certifications", key: "certs" },
     { href: "blog.html", label: "Blog", key: "blog" },
+    { href: "about.html", label: "About", key: "about" },
+    { href: "lab.html", label: "Lab", key: "lab" },
+    { href: "terminal.html", label: "Terminal", key: "term" },
   ];
 
   function renderChrome() {
@@ -196,6 +199,7 @@
         </header>
         <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu">
           ${mLinks}
+          <button class="btn m-contact" type="button" data-palette>Search the site</button>
           <button class="btn purple m-contact" type="button" data-contact>Contact me ${icon("right")}</button>
         </div>`;
     }
@@ -205,7 +209,7 @@
         <footer class="site-footer">
           <a class="logo" href="index.html">${icon("code")}<span>${esc(P.brand)}</span></a>
           <p class="copyright">&copy; ${new Date().getFullYear()} ${esc(P.name)}. All rights reserved.</p>
-          <div class="footer-socials">${socials()}</div>
+          <div class="footer-socials">${socials()}<button class="icon-btn" type="button" data-palette aria-label="Quick search" title="Quick search (Ctrl K)">${icon("search")}</button></div>
         </footer>`;
     }
     if (D.sampleNotice && page !== "blog" && page !== "projects") {
@@ -370,6 +374,7 @@
        <p>${esc(p.description)}</p>
        <div class="tags">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
        <div class="modal-actions">
+         <a class="btn" href="project.html?id=${p.id}">Full page</a>
          ${links}
          <button class="btn" type="button" data-contact-close>Ask about this ${icon("right")}</button>
        </div>`,
@@ -382,6 +387,34 @@
       setTimeout(openContact, 60);
     });
   }
+
+  /* ---------------- Quick search ---------------- */
+  function openPalette() {
+    if (qs("#pal-q")) return;
+    const items = [["Home", "index.html"], ...NAV.map((n) => [n.label, n.href]),
+      ...D.projects.map((p) => [p.title, "project.html?id=" + p.id]),
+      ...D.certifications.map((c) => [c.title, "certifications.html?open=" + c.id])];
+    const dlg = makeDialog(`<div class="field"><label for="pal-q">Search pages, projects and certifications</label><input id="pal-q" autocomplete="off" /></div><ul class="pal-list"></ul>`, "purple", "Quick search");
+    const input = qs("#pal-q", dlg), list = qs(".pal-list", dlg);
+    const draw = () => {
+      const q = input.value.trim().toLowerCase();
+      list.innerHTML = items.filter(([t]) => t.toLowerCase().includes(q)).map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") || "<li>No matches. Try a shorter word.</li>";
+    };
+    input.addEventListener("input", draw);
+    dlg.addEventListener("keydown", (e) => {
+      const a = qsa("a", list), i = a.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" && a.length) (e.preventDefault(), a[Math.min(i + 1, a.length - 1)].focus());
+      if (e.key === "ArrowUp" && a.length) (e.preventDefault(), (i > 0 ? a[i - 1] : input).focus());
+      if (e.key === "Enter" && e.target === input && a[0]) (e.preventDefault(), a[0].click());
+    });
+    list.addEventListener("click", (e) => e.target.closest("a") && dlg.close());
+    draw();
+    input.focus();
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") (e.preventDefault(), openPalette());
+  });
+  document.addEventListener("click", (e) => e.target.closest("[data-palette]") && openPalette());
 
   /* ---------------- Global click wiring ---------------- */
   document.addEventListener("click", (e) => {

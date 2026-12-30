@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project — Rishaan Kala</title>
+  <meta name="description" content="A project by Rishaan Kala." />
+  <meta name="theme-color" content="#c6f24e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="wide" data-page="projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="frame">
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero grid-bg" aria-labelledby="page-title"><div>
+        <span class="badge reveal">Project</span>
+        <h1 id="page-title" class="reveal">Project</h1>
+        <p class="lead reveal"></p>
+      </div></section>
+      <div class="blog-wrap"><div class="box" id="detail"></div><div class="box"><h2>More projects</h2><ul class="topic-list" id="others"></ul></div></div>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script>(()=>{const{D,esc,qs,art}=UI,id=new URLSearchParams(location.search).get("id"),p=D.projects.find(x=>x.id===id);
+qs("#page-title").textContent=p?p.title:"Not found";qs(".page-hero .lead").textContent=p?p.summary:"That project doesn’t exist. Pick one from the list.";
+if(p)document.title=p.title+" — Rishaan Kala";
+qs("#detail").innerHTML=p?`<div class="modal-art">${art(p.art)}</div><p>${esc(p.description)}</p><div class="tags">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div><div class="modal-actions">${p.links.map(l=>`<a class="btn lime" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}<button class="btn" type="button" data-contact>Ask about this</button></div>`:'<a class="btn lime" href="projects.html">View all projects</a>';
+if(p){const n=D.projects.length,i=D.projects.indexOf(p),go=(k,t)=>{const x=D.projects[(i+k+n)%n];return `<a class="btn" href="project.html?id=${x.id}">${t}: ${esc(x.title)}</a>`};qs("#detail").insertAdjacentHTML("beforeend",`<div class="modal-actions">${go(-1,"Previous")}${go(1,"Next")}</div>`)}
+qs("#others").innerHTML=D.projects.filter(x=>x!==p).map(x=>`<li><a href="project.html?id=${x.id}">${esc(x.title)}</a></li>`).join("");})();</script>
+</body>
+</html>

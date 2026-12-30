@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Rishaan Kala</title>
+  <meta name="description" content="About Rishaan Kala, a developer in Mumbai." />
+  <meta name="theme-color" content="#c6f24e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="wide" data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="frame">
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero grid-bg" aria-labelledby="page-title"><div>
+        <span class="badge reveal">Mumbai, India</span>
+        <h1 id="page-title" class="reveal">About</h1>
+        <p class="lead reveal">I build web apps, developer tools and automation, often around aviation.</p>
+      </div></section>
+      <div class="blog-wrap"><div class="box"><h2>What I work with</h2><p>Python, JavaScript, TypeScript, React, Next.js, Node.js, Flask, Discord.js, Vite and Tailwind CSS.</p><p>Tools: VS Code, GitHub, Render, Vercel, Blender and DaVinci Resolve.</p><button class="btn lime" type="button" data-contact>Get in touch</button></div>
+<div class="box"><h2>Focus areas</h2><ul class="topic-list" id="focus"></ul></div></div>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script>document.getElementById("focus").innerHTML=["Software development","Cybersecurity","Automation","AI-assisted development","Aviation technology","Developer tools"].map(t=>`<li>${t}</li>`).join("");</script>
+</body>
+</html>

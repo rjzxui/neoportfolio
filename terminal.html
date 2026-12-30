@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terminal — Rishaan Kala</title>
+  <meta name="description" content="Browse this portfolio from a command line." />
+  <meta name="theme-color" content="#c6f24e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="wide" data-page="term">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="frame">
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero grid-bg" aria-labelledby="page-title"><div><span class="badge">Command line</span><h1 id="page-title">Terminal</h1><p class="lead">Browse the portfolio by typing. Start with help.</p></div></section>
+      <div class="term-wrap">
+        <div id="out" role="log"></div>
+        <form id="cmd"><label for="in">$</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" /><button class="btn lime sm">Run</button></form>
+        <div class="tags" id="quick"></div>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>

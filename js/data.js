@@ -80,6 +80,8 @@ window.PORTFOLIO = {
         { label: "Source", href: "https://github.com/rjzxui/obsidian-vault-cli" },
       ],
     },
+    {"id": "msfs-sentinel", "title": "MSFS Sentinel", "art": "radar", "color": "lime", "category": "Aviation", "summary": "Finds and disables scenery conflicts in Flight Simulator.", "description": "A Python utility for MSFS 2020/2024 that detects Community-folder scenery conflicts and provides a backup and disable workflow.", "tags": ["Python", "MSFS"], "links": []},
+    {"id": "burnout-dashboard", "title": "Student Burnout Dashboard", "art": "gauge", "color": "purple", "category": "Web", "summary": "An offline-first study and workload tracker.", "description": "An offline-first academic productivity and workload-management system focused on study tracking, workload awareness and student wellbeing.", "tags": [], "links": []},
   ],
 
   // category: Web Development | Frontend | Backend | Database | Tools & Platforms
@@ -128,6 +130,7 @@ window.PORTFOLIO = {
       color: "lime",
       url: "",
     },
+    { id: "cert-tata-cyber", issuer: "Tata (Forage)", title: "Cybersecurity Analyst Job Simulation", date: "2026-08", category: "Cybersecurity", description: "Credential ID: xj6kwQzr3ZdWeu9jj", tags: ["Cybersecurity"], color: "purple", url: "" },
     {
       id: "cert-hackday",
       issuer: "Unstop",
@@ -141,8 +144,11 @@ window.PORTFOLIO = {
     },
   ],
 
-  // No work experience to list.
-  experience: [],
+  // From the resume.
+  experience: [
+    { role: "Independent Student Developer", org: "Self-directed", period: "2024 – Present", summary: "Software, automation and technical projects: flight sim tools, VS Code extensions, CLIs and web prototypes." },
+    { role: "Flight simulator tools", org: "MSFS", period: "549+ downloads", summary: "Published MSFS Sentinel and Community Folder Finder, utilities for MSFS 2020/2024." },
+  ],
 
   blog: {
     topics: ["Developer tooling", "Web performance", "Automation", "Flight simulation"],

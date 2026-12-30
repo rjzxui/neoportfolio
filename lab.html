@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab — Rishaan Kala</title>
+  <meta name="description" content="Build a neo-brutalist box and copy its CSS." />
+  <meta name="theme-color" content="#c6f24e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="wide" data-page="lab">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="frame">
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero grid-bg" aria-labelledby="page-title"><div>
+        <span class="badge reveal">Playground</span>
+        <h1 id="page-title" class="reveal">Lab</h1>
+        <p class="lead reveal">Tune a hard-edged box, then copy the CSS into your own project.</p>
+      </div></section>
+      <div class="blog-wrap"><div class="box"><h2>Controls</h2>
+<p><label>Border <input type="range" id="bw" min="1" max="10" value="3"></label></p><p><label>Shadow <input type="range" id="sh" min="0" max="24" value="8"></label></p>
+<p><label>Corners <input type="range" id="r" min="0" max="40" value="0"></label></p><p><label>Fill <select id="bg"><option value="#c6f24e">Lime</option><option value="#7b4df5">Purple</option><option value="#ff7f9e">Pink</option><option value="#ffffff">White</option></select></label></p></div>
+<div class="box"><h2>Preview</h2><div id="pv">Ship it</div><pre id="css"></pre><button class="btn lime" type="button" id="copy">Copy CSS</button> <button class="btn" type="button" id="mix">Shuffle</button> <button class="btn" type="button" id="share">Copy link</button></div></div>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script>(()=>{const{qs,qsa,copyText,toast}=UI;let css="";const draw=()=>{const v=i=>qs("#"+i).value;css=`border: ${v("bw")}px solid #000;\nbox-shadow: ${v("sh")}px ${v("sh")}px 0 #000;\nborder-radius: ${v("r")}px;\nbackground: ${v("bg")};`;qs("#pv").style.cssText=css+(v("bg")==="#7b4df5"?"color:#fff":"");qs("#css").textContent=css;history.replaceState(null,"","#"+["bw","sh","r","bg"].map(i=>v(i).replace("#","")).join("-"))};
+const load=()=>{const a=location.hash.slice(1).split("-");if(a.length===4)["bw","sh","r","bg"].forEach((i,k)=>{const el=qs("#"+i),old=el.value;el.value=(i==="bg"?"#":"")+a[k];if(!el.value)el.value=old})};
+load();addEventListener("hashchange",()=>{load();draw()});
+qs("#mix").addEventListener("click",()=>{qsa("input").forEach(e=>e.value=+e.min+Math.floor(Math.random()*(e.max-e.min+1)));const s=qs("#bg");s.selectedIndex=Math.floor(Math.random()*s.length);draw()});
+qs("#share").addEventListener("click",async()=>toast(await copyText(location.href)?"Link copied":"Copy the address bar instead"));
+qsa("input,select").forEach(e=>e.addEventListener("input",draw));qs("#copy").addEventListener("click",async()=>toast(await copyText(css)?"CSS copied":"Copy failed, select the text instead"));draw();})();</script>
+</body>
+</html>
